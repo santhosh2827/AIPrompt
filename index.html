@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lightweight AI Prompt App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="card sidebar">
+      <h1>History</h1>
+      <div class="controls">
+        <button id="clearHistoryBtn" class="btn ghost">Clear All</button>
+        <button id="exportBtn" class="btn">Export</button>
+      </div>
+      <div class="history" id="historyList" aria-live="polite"></div>
+    </aside>
+
+    <!-- Main -->
+    <main class="card main">
+      <div class="toolbar">
+        <select id="providerSelect" class="input-sml">
+          <option value="openai">OpenAI</option>
+          <option value="huggingface">Hugging Face</option>
+        </select>
+        <select id="modelSelect" class="input-sml"></select>
+        <input id="modelInput" class="model-input" placeholder="Or type model name... (e.g., gpt-4o-mini)">
+        <input id="apiKeyInput" class="input-sml" placeholder="API Key (stored in session)" type="password">
+        <button id="saveKeyBtn" class="btn ghost">Save Key</button>
+      </div>
+
+      <label><strong>Prompt</strong></label>
+      <textarea id="promptArea" placeholder="Type your prompt here..."></textarea>
+      <div class="actions">
+        <button id="submitBtn" class="btn">Submit</button>
+        <button id="clearCurrentBtn" class="btn ghost">Clear</button>
+        <div id="status" style="margin-left:8px"></div>
+      </div>
+
+      <div class="meta">
+        <div id="lastRun" style="flex:1">No runs yet</div>
+        <div id="tokenEstimate">—</div>
+      </div>
+
+      <div id="resultContainer">
+        <div class="result" id="resultArea">Responses will appear here.</div>
+        <div id="errorMsg" class="error" role="alert" aria-live="assertive"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
